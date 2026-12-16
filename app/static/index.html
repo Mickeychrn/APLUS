@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#156f59">
+  <title>APLUS · 量化研究工作台</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="APLUS 首页"><span class="brand-mark">A<span>+</span></span><span>APLUS<small>量化研究工作台</small></span></a>
+    <div class="nav-label">工作空间</div>
+    <nav aria-label="主导航">
+      <a class="nav-item active" href="/" aria-current="page"><span class="nav-icon">▦</span>工作台<span class="nav-dot"></span></a>
+      <a class="nav-item" href="#roadmap"><span class="nav-icon">⌕</span>选股与回测<span class="soon">规划中</span></a>
+      <a class="nav-item" href="/docs" target="_blank" rel="noopener"><span class="nav-icon">≡</span>接口文档<span class="arrow">↗</span></a>
+    </nav>
+    <div class="sidebar-bottom"><span class="tiny-dot"></span> A 股 · 日线研究<div>APLUS / v0.1.0</div></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><div>工作空间 <span>/</span> <strong>概览</strong></div><div class="topbar-right"><span class="environment">研究环境</span><span class="avatar">A</span></div></header>
+    <main>
+      <section class="page-heading"><div><div class="eyebrow">WORKSPACE OVERVIEW</div><h1>让研究，从这里开始<span>。</span></h1><p>连接数据，验证想法，构建你的 A 股量化研究流程。</p></div><button id="refresh" type="button"><span id="refresh-icon" aria-hidden="true">↻</span><span id="refresh-label">刷新状态</span></button></section>
+      <section class="hero" aria-label="项目介绍">
+        <div class="hero-copy"><span class="hero-tag"><span></span> APLUS QUANT LAB</span><h2>每一个策略，<br>都从可靠的数据开始。</h2><p>先确认服务与数据库连接，再开启下一步研究。</p><a href="/docs" target="_blank" rel="noopener">查看 API 文档 <span>↗</span></a></div>
+        <div class="hero-art" aria-hidden="true"><div class="art-grid"></div><div class="chart-caption">RESEARCH → INSIGHT</div><svg viewBox="0 0 460 200" fill="none"><path d="M0 174L40 157L76 166L112 132L149 143L189 100L226 115L267 73L306 92L344 47L383 60L423 20L460 30V200H0Z" fill="url(#area)"/><path d="M0 174L40 157L76 166L112 132L149 143L189 100L226 115L267 73L306 92L344 47L383 60L423 20L460 30" stroke="#9edbb6" stroke-width="3"/><circle cx="344" cy="47" r="5" fill="#d7f8d7"/><defs><linearGradient id="area" x1="230" y1="0" x2="230" y2="200" gradientUnits="userSpaceOnUse"><stop stop-color="#9edbb6" stop-opacity=".24"/><stop offset="1" stop-color="#9edbb6" stop-opacity="0"/></linearGradient></defs></svg><span class="chart-note">示意图 · 非实际回测收益</span></div>
+      </section>
+      <div class="section-heading"><h2>运行状态</h2><span id="checked-at">等待首次检查</span></div>
+      <section class="status-grid" aria-live="polite" aria-busy="true" id="status-region">
+        <article class="status-card"><div class="card-top"><span class="card-icon">⌘</span><span class="badge pending" id="api-badge">检查中</span></div><h3>后端服务</h3><div class="metric" id="api-value">正在检测<span class="loading-dots">…</span></div><p id="api-detail">检查 FastAPI 服务是否正常响应</p><div class="card-footer"><span>服务接口</span><code>/health</code></div></article>
+        <article class="status-card"><div class="card-top"><span class="card-icon">▤</span><span class="badge pending" id="db-badge">检查中</span></div><h3>PostgreSQL 数据库</h3><div class="metric" id="db-value">正在连接<span class="loading-dots">…</span></div><p id="db-detail">验证数据库连接与可用性</p><div class="card-footer"><span>数据库版本</span><code id="db-version">—</code></div></article>
+        <article class="status-card"><div class="card-top"><span class="card-icon">⌁</span><span class="badge neutral">待接入</span></div><h3>行情数据</h3><div class="metric">A 股日线</div><p>计划接入 Fuyao，尚未同步行情数据</p><div class="card-footer"><span>数据源</span><span>Fuyao API</span></div></article>
+      </section>
+      <section class="next-panel" id="roadmap"><div class="next-intro"><div class="eyebrow">WHAT'S NEXT</div><h2>逐步搭建研究流程</h2><p>当前版本完成服务与数据库连接检查。</p></div><div class="steps"><div class="step"><span>01</span><div><h3>数据同步</h3><p>交易日历、股票列表与历史日线</p></div><small>待开发</small></div><div class="step"><span>02</span><div><h3>因子选股</h3><p>条件筛选、多因子排名与结果保存</p></div><small>待开发</small></div><div class="step"><span>03</span><div><h3>策略回测</h3><p>组合净值、回撤与模拟交易记录</p></div><small>待开发</small></div></div></section>
+      <footer class="page-footer"><span>APLUS · 让每一次研究都有迹可循</span><span>日线研究 / 选股 / 回测</span></footer>
+    </main>
+  </div>
+</body>
+</html>
